@@ -5270,7 +5270,14 @@ SR = 22050
 
 
 def ffmpeg_bin():
-    return shutil.which("ffmpeg") or "ffmpeg"
+    found = shutil.which("ffmpeg")
+    if found:
+        return found
+    try:  # на хостинге без системного ffmpeg берём бинарник из pip-пакета imageio-ffmpeg
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return "ffmpeg"
 
 
 def to_wav(src, dst, sr=SR):
