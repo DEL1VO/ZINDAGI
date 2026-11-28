@@ -1,3 +1,8 @@
 requests>=2.31
 firebase-admin>=6.5
 cryptography>=42
+numpy>=1.26
+opencv-python-headless>=4.9
+Pillow>=10
+edge-tts>=6.1
+gTTS>=2.5
