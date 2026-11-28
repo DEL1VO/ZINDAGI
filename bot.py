@@ -6570,6 +6570,7 @@ class TG:
         self.s = requests.Session()
 
     def call(self, method, **kw):
+        kw = {k: v for k, v in kw.items() if v is not None}   # Telegram не принимает null (напр. reply_markup=None)
         try:
             r = self.s.post(f"{self.base}/{method}", json=kw, timeout=75)
             j = r.json()
@@ -6920,6 +6921,9 @@ class Bot:
                 self.q.put(("storyboard", chat, uid, job))
         elif data == "timeline":
             self.on_command(chat, uid, u, "/timeline")
+        else:
+            CLOG.warning("неизвестная кнопка: %r", data)
+            self.say(chat, "Эта кнопка устарела — вот свежее меню.", self.main_kb())
 
     def show_chars(self, chat, mid, u):
         ch = self.lib.d["characters"]
