@@ -6,3 +6,4 @@ opencv-python-headless>=4.9
 Pillow>=10
 edge-tts>=6.1
 gTTS>=2.5
+imageio-ffmpeg>=0.5
